@@ -1,59 +1,79 @@
+package tn.esprit.gestionzoo.entities;
+
 public class Zoo {
-    String name;
-    String city;
-    Animal[] animals;
-    int count;
+    private String name;
+    private String city;
+    private Animal[] animals;
+    private int count;
 
     public static final int NBR_CAGES = 25;
 
+    // Constructeur
     public Zoo(String name, String city) {
-        this.name = name;
+        setName(name); // validation via setter
         this.city = city;
         this.animals = new Animal[NBR_CAGES];
         this.count = 0;
     }
 
-    public void displayZoo() {
-        System.out.println("Zoo: " + name + " situé à " + city);
-        System.out.println("Capacité: " + NBR_CAGES + " cages");
-        System.out.println("Animaux présents: " + count);
+    // Getter & Setter pour name
+    public String getName() { return name; }
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("⚠️ Le nom du zoo ne doit pas être vide. Valeur par défaut = 'Zoo'.");
+            this.name = "Zoo";
+        } else {
+            this.name = name;
+        }
     }
 
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
+
+    // Vérifie si le zoo est plein
+    public boolean isZooFull() {
+        return count >= NBR_CAGES;
+    }
+
+    // Ajouter un animal
     public boolean addAnimal(Animal animal) {
         if (isZooFull()) {
-            System.out.println("❌ Zoo plein, impossible d'ajouter " + animal.name);
+            System.out.println("❌ Zoo plein, impossible d'ajouter " + animal.getName());
             return false;
         }
         if (searchAnimal(animal) != -1) {
-            System.out.println("⚠️ " + animal.name + " existe déjà !");
+            System.out.println("⚠️ " + animal.getName() + " existe déjà !");
             return false;
         }
         animals[count++] = animal;
-        System.out.println("✅ " + animal.name + " ajouté avec succès !");
+        System.out.println("✅ " + animal.getName() + " ajouté avec succès !");
         return true;
     }
 
+    // Affiche les animaux
     public void displayAnimals() {
         System.out.println("Animaux du zoo " + name + " :");
         for (int i = 0; i < count; i++) {
-            System.out.println("- " + animals[i].name);
+            System.out.println("- " + animals[i].getName());
         }
     }
 
+    // Recherche un animal
     public int searchAnimal(Animal animal) {
         for (int i = 0; i < count; i++) {
-            if (animals[i].name.equalsIgnoreCase(animal.name) &&
-                    animals[i].family.equalsIgnoreCase(animal.family)) {
+            if (animals[i].getName().equalsIgnoreCase(animal.getName()) &&
+                    animals[i].getFamily().equalsIgnoreCase(animal.getFamily())) {
                 return i;
             }
         }
         return -1;
     }
 
+    // Supprimer un animal
     public boolean removeAnimal(Animal animal) {
         int index = searchAnimal(animal);
         if (index == -1) {
-            System.out.println("❌ " + animal.name + " n'existe pas dans le zoo !");
+            System.out.println("❌ " + animal.getName() + " n'existe pas dans le zoo !");
             return false;
         }
         for (int i = index; i < count - 1; i++) {
@@ -61,22 +81,14 @@ public class Zoo {
         }
         animals[count - 1] = null;
         count--;
-        System.out.println("✅ " + animal.name + " a été supprimé du zoo.");
+        System.out.println("✅ " + animal.getName() + " a été supprimé du zoo.");
         return true;
     }
 
-    public boolean isZooFull() {
-        return count >= NBR_CAGES;
-    }
-    // Méthode statique : compare deux zoos et retourne celui avec le plus d'animaux
+    // Comparer deux zoos
     public static Zoo comparerZoo(Zoo z1, Zoo z2) {
-        if (z1.count >= z2.count) {
-            return z1;
-        } else {
-            return z2;
-        }
+        return (z1.count >= z2.count) ? z1 : z2;
     }
-
 
     @Override
     public String toString() {
