@@ -1,27 +1,31 @@
 package tn.esprit.gestionzoo.main;
 
 import tn.esprit.gestionzoo.entities.*;
+import tn.esprit.gestionzoo.exceptions.*;
 
 public class ZooManagement {
     public static void main(String[] args) {
         Zoo zoo = new Zoo("Belvedere", "Tunis");
 
-        Dolphin d1 = new Dolphin("Delphinidae", "Flipper", 8, true, "Océan", 25.5f);
-        Penguin p1 = new Penguin("Spheniscidae", "Pingu", 4, false, "Arctique", 15.2f);
-        Penguin p2 = new Penguin("Spheniscidae", "Tux", 6, false, "Antarctique", 22.8f);
+        Animal a1 = new Animal("Felin", "Lion", 5, true);
+        Animal a2 = new Animal("Felin", "Tigre", 4, true);
+        Animal a3 = new Animal("Pachyderme", "Elephant", 10, true);
+        Animal a4 = new Animal("Felin", "Panthere", 3, true);
+        Animal a5 = new Animal("Felin", "Chat", -2, true); // âge invalide
 
-        // Ajout
-        zoo.addAquaticAnimal(d1);
-        zoo.addAquaticAnimal(p1);
-        zoo.addAquaticAnimal(p2);
-
-        System.out.println("\n--- Test de swim() ---");
-        zoo.showAllAquaticSwims();
-
-        System.out.println("\n--- Profondeur maximale des pingouins ---");
-        System.out.println("🧭 " + zoo.maxPenguinSwimmingDepth() + " mètres");
-
-        System.out.println("\n--- Nombre d’animaux aquatiques par type ---");
-        zoo.displayNumberOfAquaticsByType();
+        try {
+            zoo.addAnimal(a1);
+            zoo.addAnimal(a2);
+            zoo.addAnimal(a3);
+            zoo.addAnimal(a4); // 🔥 provoque ZooFullException
+            zoo.addAnimal(a5); // 🔥 provoque InvalidAgeException
+        } catch (ZooFullException e) {
+            System.out.println("⚠️ Erreur : " + e.getMessage());
+        } catch (InvalidAgeException e) {
+            System.out.println("🚫 Erreur : " + e.getMessage());
+        } finally {
+            System.out.println("\n🐾 Liste finale des animaux :");
+            zoo.displayAnimals();
+        }
     }
 }
