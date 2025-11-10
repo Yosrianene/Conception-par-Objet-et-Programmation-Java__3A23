@@ -1,6 +1,9 @@
 package tn.esprit.gestionzoo.entities;
 
-public abstract class Aquatic extends Animal { // 🔹 Classe abstraite
+import tn.esprit.gestionzoo.enums.Food;
+import tn.esprit.gestionzoo.interfaces.Carnivore;
+
+public abstract class Aquatic extends Animal implements Carnivore<Food> { // 🔹 Implémente Carnivore<Food>
     protected String habitat;
 
     public Aquatic(String family, String name, int age, boolean isMammal, String habitat) {
@@ -27,8 +30,18 @@ public abstract class Aquatic extends Animal { // 🔹 Classe abstraite
         if (!(obj instanceof Aquatic)) return false;
 
         Aquatic other = (Aquatic) obj;
-        return this.getName().equalsIgnoreCase(other.getName())   // ✅ utilise getName()
-                && this.getAge() == other.getAge()                // ✅ utilise getAge()
+        return this.getName().equalsIgnoreCase(other.getName())
+                && this.getAge() == other.getAge()
                 && this.habitat.equalsIgnoreCase(other.getHabitat());
+    }
+
+    // 🔹 Instruction 37 : Implémentation de eatMeat() depuis Carnivore<Food>
+    @Override
+    public void eatMeat(Food meat) {
+        if (meat == Food.MEAT || meat == Food.BOTH) {
+            System.out.println("🐟 " + getName() + " mange de la viande.");
+        } else {
+            System.out.println("🚫 " + getName() + " ne mange pas de plantes !");
+        }
     }
 }
