@@ -1,26 +1,25 @@
 public class Main {
     public static void main(String[] args) {
-        SocieteArrayList societe = new SocieteArrayList();
 
-        Employe e1 = new Employe(101, "Ben Salah", "Ahmed", "Informatique", 2);
-        Employe e2 = new Employe(102, "Hassine", "Sami", "Finance", 1);
-        Employe e3 = new Employe(103, "Ben Salah", "Amine", "RH", 3);
+        DepartementHashSet dhs = new DepartementHashSet();
 
-        societe.ajouterEmploye(e1);
-        societe.ajouterEmploye(e2);
-        societe.ajouterEmploye(e3);
+        Departement d1 = new Departement(1, "Informatique", 40);
+        Departement d2 = new Departement(2, "RH", 15);
+        Departement d3 = new Departement(1, "Informatique", 50); // DUPLICAT
 
-        System.out.println("Liste des employés :");
-        societe.displayEmploye();
+        dhs.ajouterDepartement(d1);
+        dhs.ajouterDepartement(d2);
+        dhs.ajouterDepartement(d3); // Refusé grâce au HashSet + equals
 
-        System.out.println("\nRecherche par nom 'Hassine' : " + societe.rechercherEmploye("Hassine"));
+        System.out.println("\nListe des départements:");
+        dhs.displayDepartements();
 
-        System.out.println("\nTri par ID :");
-        societe.trierEmployeParId();
-        societe.displayEmploye();
+        System.out.println("\nRecherche 'RH' : " + dhs.rechercherDepartement("RH"));
+        System.out.println("Recherche objet d1 : " + dhs.rechercherDepartement(d1));
 
-        System.out.println("\nTri par Nom, Département et Grade :");
-        societe.trierEmployeParNomDépartementEtGrade();
-        societe.displayEmploye();
+        dhs.supprimerDepartement(d2);
+
+        System.out.println("\nAprès suppression :");
+        dhs.displayDepartements();
     }
 }
